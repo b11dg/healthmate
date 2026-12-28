@@ -1,24 +1,46 @@
-import { createGoogleGenerativeAI } from "@ai-sdk/google";
 import { generateText } from "ai";
-import { buildSystemPrompt, RECOMMENDATION_QUESTION } from "@/lib/rag";
+import { buildRagContext, RECOMMENDATION_QUESTION } from "@/lib/rag";
+import type { ChatSource } from "@/lib/chat-shared";
 import { EmbeddingError } from "@/lib/embeddings";
-
-const google = createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY });
-const MODEL = "gemini-2.5-flash";
+import { buildRepairPrompt, finalizeGroundedAnswer } from "@/lib/grounded";
+import { getChatModel } from "@/lib/ai-model";
 
 export type RecommendationResult =
-    | { ok: true; text: string }
+    | { ok: true; text: string; sources: ChatSource[] }
     | { ok: false; message: string };
 
-export async function getRecommendation(userId: string): Promise<RecommendationResult> {
+export async function getRecommendation(
+    userId: string,
+): Promise<RecommendationResult> {
     try {
-        const system = await buildSystemPrompt(userId, RECOMMENDATION_QUESTION);
+        const context = await buildRagContext(userId, RECOMMENDATION_QUESTION);
+        const model = getChatModel();
         const { text } = await generateText({
-            model: google(MODEL),
-            system,
+            model,
+            system: context.systemPrompt,
             prompt: RECOMMENDATION_QUESTION,
         });
-        return { ok: true, text };
+        const finalized = await finalizeGroundedAnswer({
+            initialText: text,
+            sourceCount: context.sources.length,
+            repair: async (draft) => {
+                const repaired = await generateText({
+                    model,
+                    system: context.systemPrompt,
+                    prompt: buildRepairPrompt(
+                        RECOMMENDATION_QUESTION,
+                        draft,
+                        context.sources,
+                    ),
+                });
+                return repaired.text;
+            },
+        });
+        return {
+            ok: true,
+            text: finalized.text,
+            sources: context.sources,
+        };
     } catch (error) {
         console.error("recommendation generation failed", error);
         const message =

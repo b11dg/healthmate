@@ -4,6 +4,12 @@ import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { checkAndAwardAchievements } from "@/lib/badges";
+import {
+    firstIssueMessage,
+    habitLogSchema,
+    mealLogSchema,
+    weightLogSchema,
+} from "@/lib/validation";
 
 function todayDate() {
     const now = new Date();
@@ -18,8 +24,11 @@ async function requireUserId() {
 
 export async function logWeight(_prevState: string | null, formData: FormData) {
     const userId = await requireUserId();
-    const weightKg = Number(formData.get("weightKg"));
-    if (!weightKg || weightKg <= 0) return "Введите вес в кг";
+    const parsed = weightLogSchema.safeParse({
+        weightKg: Number(formData.get("weightKg")),
+    });
+    if (!parsed.success) return firstIssueMessage(parsed.error);
+    const { weightKg } = parsed.data;
 
     try {
         await prisma.weightLog.upsert({
@@ -45,8 +54,9 @@ export async function logHabit(_prevState: string | null, formData: FormData) {
     const sleepHours =
         typeof sleepRaw === "string" && sleepRaw ? Number(sleepRaw) : undefined;
 
-    if (waterMl === undefined && sleepHours === undefined) {
-        return "Укажите воду или сон";
+    const parsed = habitLogSchema.safeParse({ waterMl, sleepHours });
+    if (!parsed.success) {
+        return firstIssueMessage(parsed.error);
     }
 
     try {
@@ -80,24 +90,26 @@ export async function logMeal(_prevState: string | null, formData: FormData) {
         ? Number(formData.get("carbsG"))
         : null;
 
-    if (
-        typeof name !== "string" ||
-        !name.trim() ||
-        !calories ||
-        calories <= 0
-    ) {
-        return "Укажите название и калории";
+    const parsed = mealLogSchema.safeParse({
+        name: typeof name === "string" ? name : "",
+        calories,
+        proteinG: proteinG ?? null,
+        fatG: fatG ?? null,
+        carbsG: carbsG ?? null,
+    });
+    if (!parsed.success) {
+        return firstIssueMessage(parsed.error);
     }
 
     try {
         await prisma.mealLog.create({
             data: {
                 userId,
-                name: name.trim(),
-                calories,
-                proteinG,
-                fatG,
-                carbsG,
+                name: parsed.data.name,
+                calories: parsed.data.calories,
+                proteinG: parsed.data.proteinG,
+                fatG: parsed.data.fatG,
+                carbsG: parsed.data.carbsG,
             },
         });
         await checkAndAwardAchievements(userId);

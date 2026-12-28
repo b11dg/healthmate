@@ -16,7 +16,10 @@ export default function ErrorBoundary({
     }, [error]);
 
     return (
-        <main className="flex flex-1 flex-col items-center justify-center gap-4 p-16 text-center">
+        <main
+            id="main-content"
+            className="flex flex-1 flex-col items-center justify-center gap-4 p-16 text-center"
+        >
             <Logo iconSize={32} />
             <div className="flex flex-col gap-1">
                 <h1 className="font-heading text-xl font-bold">

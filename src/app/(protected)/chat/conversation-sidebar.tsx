@@ -20,13 +20,16 @@ export function ConversationSidebar({
     const pathname = usePathname();
 
     return (
-        <aside className="flex w-64 shrink-0 flex-col gap-3 border-r border-[var(--color-border)] pr-4">
+        <aside className="flex w-full shrink-0 flex-col gap-3 border-b border-[var(--color-border)] pb-4 sm:w-64 sm:border-b-0 sm:border-r sm:pb-0 sm:pr-4">
             <form action={startNewConversation}>
                 <Button type="submit" variant="secondary" className="w-full">
                     + Новый разговор
                 </Button>
             </form>
-            <nav className="flex flex-col gap-1 overflow-y-auto">
+            <nav
+                aria-label="Разговоры"
+                className="flex flex-col gap-1 overflow-y-auto"
+            >
                 {conversations.length === 0 ? (
                     <p className="px-2 py-3 text-sm text-[var(--color-text-secondary)]">
                         Разговоров пока нет
@@ -42,6 +45,7 @@ export function ConversationSidebar({
                             <Link
                                 key={conversation.id}
                                 href={`/chat/${conversation.id}`}
+                                aria-current={active ? "page" : undefined}
                                 className={`truncate rounded-lg px-3 py-2 text-sm transition-colors ${
                                     active
                                         ? "bg-[var(--color-bg)] font-medium text-[var(--color-text)]"

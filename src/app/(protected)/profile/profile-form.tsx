@@ -90,7 +90,7 @@ export function ProfileForm({ initial }: ProfileFormProps) {
             </div>
 
             {isError ? (
-                <FormError message={message} />
+                <FormError id="profile-error" message={message} />
             ) : (
                 <FormSuccess message={message} />
             )}

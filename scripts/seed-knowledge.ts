@@ -1,4 +1,4 @@
-// Env vars are loaded via `node --env-file=.env.local` (see package.json) —
+// Env vars are loaded via `tsx --env-file-if-exists=.env` (see package.json) —
 // not here, since ESM hoists imports above any top-level code in this file,
 // which would run dotenv too late for the modules below to see the vars.
 import { prisma } from "@/lib/prisma";
@@ -21,7 +21,11 @@ async function main() {
 
     for (const [index, card] of knowledgeCards.entries()) {
         const embedding = await embedText(card.content);
-        await insertKnowledgeChunk(card.content, card.sourceLabel, embedding);
+        const id = `kb-${String(index + 1).padStart(3, "0")}`;
+        await insertKnowledgeChunk(card.content, card.sourceLabel, embedding, {
+            id,
+            sourceUrl: card.sourceUrl ?? null,
+        });
         console.log(
             `[${index + 1}/${knowledgeCards.length}] ${card.sourceLabel.slice(0, 60)}`,
         );

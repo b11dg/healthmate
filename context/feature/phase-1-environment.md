@@ -19,8 +19,8 @@
 
 ## Что делает пользователь (вне кода, руками)
 
-1. Создать проект в Supabase (supabase.com) → включить расширение `pgvector` → скопировать connection string в `DATABASE_URL` в свой `.env.local` (файл уже в `.gitignore`, в репозиторий не попадёт)
-2. Сгенерировать `NEXTAUTH_SECRET` (`openssl rand -base64 32`) и добавить в `.env.local`
+1. Создать проект в Supabase (supabase.com) → включить расширение `pgvector` → скопировать connection string в `DATABASE_URL` в свой `.env` (файл уже в `.gitignore`, в репозиторий не попадёт)
+2. Сгенерировать `NEXTAUTH_SECRET` (`openssl rand -base64 32`) и добавить в `.env`
 3. Импортировать репозиторий `b11dg/healthmate` на vercel.com → добавить те же переменные окружения в настройках проекта на Vercel → задеплоить
 4. Прогнать `npx prisma migrate dev` локально один раз, чтобы создать таблицы в Supabase
 
@@ -31,4 +31,4 @@
 - [x] `/api/health` на деплое возвращает успешный ответ (БД доступна)
 - [x] Регистрация через email/пароль работает локально (`npm run dev`)
 
-**Заметка по ходу работы:** `prisma migrate dev` зависает — Supabase отдаёт `DATABASE_URL` через PgBouncer в transaction-mode (порт 6543), который не поддерживает advisory locks/prepared statements, нужные для shadow-базы миграций. Решение: CLI-операции со схемой (`prisma.config.ts`) используют `DIRECT_URL` (порт 5432, session-mode), а само приложение (`src/lib/prisma.ts`) по-прежнему ходит через пуленный `DATABASE_URL`. Рабочий процесс — `prisma db push` вместо `migrate dev` (без истории миграций, что нормально для сольного pet-проекта).
+**Заметка по ходу работы:** `prisma migrate dev` зависает — Supabase отдаёт `DATABASE_URL` через PgBouncer в transaction-mode (порт 6543), который не поддерживает advisory locks/prepared statements, нужные для shadow-базы миграций. Решение: CLI-операции со схемой (`prisma.config.ts`) используют `DIRECT_URL` (порт 5432, session-mode), а само приложение (`src/lib/prisma.ts`) по-прежнему ходит через пуленный `DATABASE_URL`. Рабочий процесс — `prisma db push` вместо `migrate dev` (без истории миграций, что нормально для соло-разработки).

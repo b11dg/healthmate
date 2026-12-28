@@ -40,9 +40,13 @@ function ChartCard({
     return (
         <div className={cardClassName}>
             <h3 className="mb-3 font-heading text-sm font-bold">{title}</h3>
-            {children}
+            <div aria-hidden="true">{children}</div>
         </div>
     );
+}
+
+function formatValue(value: number | null, unit: string) {
+    return value === null ? "—" : `${value} ${unit}`;
 }
 
 export function DashboardCharts({
@@ -166,6 +170,50 @@ export function DashboardCharts({
                     </ResponsiveContainer>
                 </ChartCard>
             </div>
+
+            <details className={cardClassName}>
+                <summary className="cursor-pointer text-sm font-medium">
+                    Показать данные таблицей
+                </summary>
+                <div className="mt-3 overflow-x-auto">
+                    <table className="w-full text-sm">
+                        <caption className="sr-only">
+                            Дневные показатели за выбранный период
+                        </caption>
+                        <thead>
+                            <tr className="border-b border-[var(--color-border)] text-left text-xs uppercase tracking-wide text-[var(--color-text-secondary)]">
+                                <th className="px-2 py-2 font-medium">Дата</th>
+                                <th className="px-2 py-2 font-medium">Вес</th>
+                                <th className="px-2 py-2 font-medium">Вода</th>
+                                <th className="px-2 py-2 font-medium">
+                                    Калории
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {series.map((point) => (
+                                <tr
+                                    key={point.date}
+                                    className="border-b border-[var(--color-border)] last:border-none"
+                                >
+                                    <td className="px-2 py-2 tabular-nums">
+                                        {formatDay(point.date)}
+                                    </td>
+                                    <td className="px-2 py-2 tabular-nums">
+                                        {formatValue(point.weightKg, "кг")}
+                                    </td>
+                                    <td className="px-2 py-2 tabular-nums">
+                                        {formatValue(point.waterMl, "мл")}
+                                    </td>
+                                    <td className="px-2 py-2 tabular-nums">
+                                        {formatValue(point.calories, "ккал")}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+            </details>
         </section>
     );
 }
@@ -174,6 +222,7 @@ function PeriodLink({ days, active }: { days: 7 | 30; active: boolean }) {
     return (
         <Link
             href={`?days=${days}`}
+            aria-current={active ? "page" : undefined}
             className={`rounded-lg px-3 py-1.5 font-medium transition-colors ${
                 active
                     ? "bg-[var(--color-accent-strong)] text-white"

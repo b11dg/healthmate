@@ -25,7 +25,9 @@ export async function embedText(text: string): Promise<number[]> {
     }
 
     if (!values || values.length !== EMBEDDING_DIMENSIONS) {
-        throw new EmbeddingError("Gemini не вернул эмбеддинг ожидаемой размерности");
+        throw new EmbeddingError(
+            "Gemini не вернул эмбеддинг ожидаемой размерности",
+        );
     }
 
     return values;

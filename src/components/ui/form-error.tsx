@@ -1,8 +1,15 @@
-export function FormError({ message }: { message?: string | null }) {
+export function FormError({
+    message,
+    id,
+}: {
+    message?: string | null;
+    id?: string;
+}) {
     if (!message) return null;
 
     return (
         <p
+            id={id}
             role="alert"
             className="flex items-center gap-1.5 text-sm text-[var(--color-accent-strong)]"
         >

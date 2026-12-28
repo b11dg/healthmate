@@ -16,6 +16,7 @@ export default function GlobalError({
     return (
         <html lang="ru">
             <body
+                id="main-content"
                 style={{
                     display: "flex",
                     minHeight: "100vh",

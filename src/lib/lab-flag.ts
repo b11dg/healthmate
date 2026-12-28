@@ -1,5 +1,12 @@
 import type { LabResultFlag } from "@prisma/client";
 
+export const FLAG_LABELS: Record<LabResultFlag, string> = {
+    low: "Ниже нормы",
+    normal: "В норме",
+    high: "Выше нормы",
+    unknown: "Норма неизвестна",
+};
+
 export function computeFlag(
     value: number,
     refLow: number | null,

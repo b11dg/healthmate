@@ -1,5 +1,8 @@
+import Link from "next/link";
 import { auth } from "@/lib/auth";
+import { prisma } from "@/lib/prisma";
 import { cardClassName } from "@/components/ui/card";
+import { buttonClassName } from "@/components/ui/button";
 import { getDashboardData } from "./data";
 import { QuickLogForms } from "./quick-log-forms";
 import { DashboardCharts } from "./dashboard-charts";
@@ -25,16 +28,45 @@ export default async function DashboardPage({
     searchParams: Promise<{ days?: string }>;
 }) {
     const session = await auth();
+    const userId = session!.user.id;
     const days = (await searchParams).days === "30" ? 30 : 7;
-    const [data, achievements] = await Promise.all([
-        getDashboardData(session!.user.id, days),
-        getAchievementsSummary(session!.user.id),
+    const [data, achievements, profile] = await Promise.all([
+        getDashboardData(userId, days),
+        getAchievementsSummary(userId),
+        prisma.profile.findUnique({ where: { userId } }),
     ]);
+
+    const hasAnyData =
+        Boolean(profile) ||
+        data.series.some(
+            (point) =>
+                point.weightKg !== null ||
+                point.waterMl !== null ||
+                point.calories > 0,
+        );
 
     return (
         <div className="mx-auto flex max-w-4xl flex-col gap-8">
             <section>
                 <h1 className="font-heading text-2xl font-bold">Сегодня</h1>
+                {!hasAnyData && (
+                    <div className={`${cardClassName} mt-4`}>
+                        <h2 className="font-heading text-lg font-bold">
+                            Добро пожаловать в HealthMate
+                        </h2>
+                        <p className="mt-1 text-sm text-[var(--color-text-secondary)]">
+                            Начните с профиля: укажите цель, параметры и
+                            ограничения — затем записывайте питание, воду, сон и
+                            вес.
+                        </p>
+                        <Link
+                            href="/profile"
+                            className={`${buttonClassName("primary")} mt-4`}
+                        >
+                            Заполнить профиль
+                        </Link>
+                    </div>
+                )}
                 <div className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-4">
                     <StatTile
                         label="Калории"

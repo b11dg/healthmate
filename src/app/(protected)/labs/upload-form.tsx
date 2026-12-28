@@ -24,6 +24,8 @@ export function UploadForm() {
                         type="file"
                         accept="application/pdf"
                         required
+                        aria-invalid={Boolean(error)}
+                        aria-describedby={error ? "upload-error" : undefined}
                         className="text-sm text-[var(--color-text-secondary)] file:mr-3 file:cursor-pointer file:rounded-lg file:border-0 file:bg-[var(--color-bg)] file:px-3 file:py-2 file:text-sm file:font-medium file:text-[var(--color-text)]"
                     />
                 </div>
@@ -31,7 +33,7 @@ export function UploadForm() {
                     {pending ? "Обрабатываем…" : "Загрузить"}
                 </Button>
             </div>
-            <FormError message={error} />
+            <FormError id="upload-error" message={error} />
         </form>
     );
 }

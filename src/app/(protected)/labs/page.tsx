@@ -1,8 +1,14 @@
 import { auth } from "@/lib/auth";
-import { getLabReports, getIndicatorNames, getIndicatorTrend } from "./data";
+import {
+    getLabReports,
+    getIndicatorNames,
+    getIndicatorTrend,
+    getLatestDoneReportsWithResults,
+} from "./data";
 import { UploadForm } from "./upload-form";
 import { ReportList } from "./report-list";
 import { IndicatorTrend } from "./indicator-trend";
+import { LabDiffCard } from "./lab-diff-card";
 
 export default async function LabsPage({
     searchParams,
@@ -12,9 +18,10 @@ export default async function LabsPage({
     const session = await auth();
     const userId = session!.user.id;
 
-    const [reports, indicatorNames] = await Promise.all([
+    const [reports, indicatorNames, latestPair] = await Promise.all([
         getLabReports(userId),
         getIndicatorNames(userId),
+        getLatestDoneReportsWithResults(userId, 2),
     ]);
 
     const requested = (await searchParams).indicator;
@@ -39,6 +46,8 @@ export default async function LabsPage({
             <UploadForm />
 
             <ReportList reports={reports} />
+
+            <LabDiffCard previous={latestPair[1]} current={latestPair[0]} />
 
             {selectedIndicator && (
                 <IndicatorTrend

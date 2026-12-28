@@ -38,9 +38,7 @@ export function AchievementsCard({
                             className={cardClassName}
                             style={!won ? { opacity: 0.45 } : undefined}
                         >
-                            <p className="text-sm font-medium">
-                                {badge.title}
-                            </p>
+                            <p className="text-sm font-medium">{badge.title}</p>
                             <p className="mt-1 text-xs text-[var(--color-text-secondary)]">
                                 {won
                                     ? `Получено ${won.earnedAt.toLocaleDateString("ru-RU")}`

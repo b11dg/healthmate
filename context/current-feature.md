@@ -2,7 +2,13 @@
 
 ## Цели
 
+Публичный релиз HealthMate (ветка `feature/public-release`, план — `.kilo/plans/`, локально и не в git): Google OAuth, демо-режим, лендинг, доступность, проверяемый RAG с evals, тесты/CI, diff анализов, удаление аккаунта, документация. Детали и блокеры — в `docs/HANDOFF.md`.
+
 ## Заметки
+
+- Схема Prisma изменена (`User.hashedPassword` nullable, `ChatMessage.sources/meta`, `KnowledgeChunk.sourceUrl`) — нужен `prisma db push` после восстановления доступной БД.
+- Прод-БД Supabase сейчас недоступна (503 tenant not found); Google OAuth-креды и Vercel env нужно настроить вручную (см. `docs/HANDOFF.md`).
+- Команды: `npm test`, `npm run eval:gate`, `npm run eval:retrieval`, `npm run eval:answers`, `npm run eval:embeddings`, `npm run seed:demo`, `npm run typecheck`, `npm run format:check`, `npm run test:e2e`.
 
 ## История
 

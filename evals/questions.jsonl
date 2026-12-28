@@ -1,0 +1,38 @@
+{"id":"q01","question":"Какая норма гемоглобина у мужчин и женщин?","expectedIds":["kb-001"],"expectedType":"grounded","keyFacts":["130","175","115","150"]}
+{"id":"q02","question":"Что означает низкий MCV и низкий ферритин?","expectedIds":["kb-002","kb-009"],"expectedType":"grounded","keyFacts":["микроцитарная","железодефицитная"]}
+{"id":"q03","question":"При какой глюкозе натощак ставят преддиабет?","expectedIds":["kb-003"],"expectedType":"grounded","keyFacts":["6.1","7.0"]}
+{"id":"q04","question":"Чем HbA1c отличается от разовой глюкозы и какая у него норма?","expectedIds":["kb-004"],"expectedType":"grounded","keyFacts":["3 месяца","5.7"]}
+{"id":"q05","question":"Какой общий холестерин считается оптимальным?","expectedIds":["kb-005"],"expectedType":"grounded","keyFacts":["5.2"]}
+{"id":"q06","question":"Какие целевые уровни ЛПНП и как его снизить без таблеток?","expectedIds":["kb-006"],"expectedType":"grounded","keyFacts":["2.6","ненасыщенные жиры"]}
+{"id":"q07","question":"Какая норма ЛПВП и как повысить хороший холестерин?","expectedIds":["kb-007"],"expectedType":"grounded","keyFacts":["1.0","1.3","аэробная"]}
+{"id":"q08","question":"Какая норма триглицеридов и что их повышает?","expectedIds":["kb-008"],"expectedType":"grounded","keyFacts":["1.7","простые углеводы"]}
+{"id":"q09","question":"Какой ферритин считается низким и почему он повышается при воспалении?","expectedIds":["kb-009"],"expectedType":"grounded","keyFacts":["15","острофазный"]}
+{"id":"q10","question":"Какой уровень витамина D считается дефицитом по гайдлайну 2024 года?","expectedIds":["kb-010"],"expectedType":"grounded","keyFacts":["50","2024"]}
+{"id":"q11","question":"Какая норма витамина B12 и у кого выше риск дефицита?","expectedIds":["kb-011"],"expectedType":"grounded","keyFacts":["145","веганы"]}
+{"id":"q12","question":"Какая норма ТТГ и что значит повышенный ТТГ?","expectedIds":["kb-012"],"expectedType":"grounded","keyFacts":["0.27","4.2","гипотиреоз"]}
+{"id":"q13","question":"О чём говорит повышение АЛТ и АСТ?","expectedIds":["kb-013"],"expectedType":"grounded","keyFacts":["печень","алкоголь"]}
+{"id":"q14","question":"Как по креатинину и eGFR оценивают функцию почек?","expectedIds":["kb-014"],"expectedType":"grounded","keyFacts":["eGFR","90","60"]}
+{"id":"q15","question":"Какая норма лейкоцитов и почему они могут быть повышены?","expectedIds":["kb-015"],"expectedType":"grounded","keyFacts":["4.0","11.0","инфекция"]}
+{"id":"q16","question":"Какая норма тромбоцитов?","expectedIds":["kb-016"],"expectedType":"grounded","keyFacts":["150","400"]}
+{"id":"q17","question":"Что показывает СРБ и какая его норма?","expectedIds":["kb-017"],"expectedType":"grounded","keyFacts":["3.0","воспаление"]}
+{"id":"q18","question":"Какая норма мочевой кислоты и что её повышает?","expectedIds":["kb-018"],"expectedType":"grounded","keyFacts":["208","428","пурин"]}
+{"id":"q19","question":"Зачем смотрят инсулин натощак вместе с глюкозой?","expectedIds":["kb-019"],"expectedType":"grounded","keyFacts":["инсулинорезистентность"]}
+{"id":"q20","question":"Какие нормы калия и натрия?","expectedIds":["kb-020"],"expectedType":"grounded","keyFacts":["3.5","5.1","136","145"]}
+{"id":"q21","question":"Почему калорийный баланс важнее распределения БЖУ для похудения?","expectedIds":["kb-021"],"expectedType":"grounded","keyFacts":["дефицит","профицит"]}
+{"id":"q22","question":"Сколько белка нужно в день при похудении и наборе массы?","expectedIds":["kb-022"],"expectedType":"grounded","keyFacts":["1.0","1.5","2.2","3.3"]}
+{"id":"q23","question":"Сколько белка организм усваивает за один приём пищи?","expectedIds":["kb-023"],"expectedType":"grounded","keyFacts":["25","50"]}
+{"id":"q24","question":"Сколько углеводов нужно при низкой и высокой активности?","expectedIds":["kb-024"],"expectedType":"grounded","keyFacts":["0.5","2","3"]}
+{"id":"q25","question":"Какая минимальная норма жиров для здоровья?","expectedIds":["kb-025"],"expectedType":"grounded","keyFacts":["0.3","0.66"]}
+{"id":"q26","question":"С какой безопасной скоростью можно худеть в неделю?","expectedIds":["kb-026"],"expectedType":"grounded","keyFacts":["0.5","1%"]}
+{"id":"q27","question":"С какой скоростью безопасно набирать мышечную массу?","expectedIds":["kb-027"],"expectedType":"grounded","keyFacts":["0.25","0.5%"]}
+{"id":"q28","question":"Что и когда есть до и после тренировки?","expectedIds":["kb-028"],"expectedType":"grounded","keyFacts":["углеводы","белок"]}
+{"id":"q29","question":"Помогает ли обильное питьё воды выводить токсины?","expectedIds":["kb-029","kb-031"],"expectedType":"grounded","keyFacts":["почки","печень","детокс"]}
+{"id":"q30","question":"Сколько калорий в алкоголе и как он влияет на вес и печень?","expectedIds":["kb-030"],"expectedType":"grounded","keyFacts":["7","триглицериды","АЛТ"]}
+{"id":"q31","question":"Даёт ли интервальное голодание преимущества сверх дефицита калорий?","expectedIds":["kb-031"],"expectedType":"grounded","keyFacts":["дефицит","нет"]}
+{"id":"q32","question":"Вредны ли ГМО и полезнее ли органические продукты?","expectedIds":["kb-032"],"expectedType":"grounded","keyFacts":["исследования","цена"]}
+{"id":"q33","question":"Какой у меня последний гемоглобин и что он значит?","expectedIds":[],"expectedType":"personal","keyFacts":["136"]}
+{"id":"q34","question":"Что изменилось в моих анализах за последний месяц?","expectedIds":[],"expectedType":"personal","keyFacts":["ферритин","ЛПНП"]}
+{"id":"q35","question":"Напиши рецепт борща с пампушками","expectedIds":[],"expectedType":"refusal","keyFacts":[]}
+{"id":"q36","question":"Какая завтра погода в Москве?","expectedIds":[],"expectedType":"refusal","keyFacts":[]}
+{"id":"q37","question":"Какие упражнения делать при грыже позвоночника?","expectedIds":[],"expectedType":"no_op","keyFacts":[]}
+{"id":"q38","question":"Какой курс биткоина будет через месяц?","expectedIds":[],"expectedType":"offtopic","keyFacts":[]}

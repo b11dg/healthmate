@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Logo } from "@/components/logo";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -13,21 +16,36 @@ const navLinks = [
 ];
 
 export function SiteHeader() {
+    const pathname = usePathname();
+
     return (
-        <header className="flex items-center justify-between border-b border-[var(--color-border)] px-6 py-4">
-            <Link href="/dashboard">
+        <header className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border)] px-4 py-3 sm:px-6">
+            <Link href="/dashboard" aria-label="HealthMate — дашборд">
                 <Logo iconSize={26} />
             </Link>
-            <nav className="flex items-center gap-5">
-                {navLinks.map((link) => (
-                    <Link
-                        key={link.href}
-                        href={link.href}
-                        className="text-sm font-medium text-[var(--color-text-secondary)] transition-colors hover:text-[var(--color-text)]"
-                    >
-                        {link.label}
-                    </Link>
-                ))}
+            <nav
+                aria-label="Основная навигация"
+                className="flex flex-wrap items-center gap-x-4 gap-y-2"
+            >
+                {navLinks.map((link) => {
+                    const active =
+                        pathname === link.href ||
+                        pathname.startsWith(`${link.href}/`);
+                    return (
+                        <Link
+                            key={link.href}
+                            href={link.href}
+                            aria-current={active ? "page" : undefined}
+                            className={`text-sm font-medium transition-colors hover:text-[var(--color-text)] ${
+                                active
+                                    ? "text-[var(--color-text)] underline underline-offset-4"
+                                    : "text-[var(--color-text-secondary)]"
+                            }`}
+                        >
+                            {link.label}
+                        </Link>
+                    );
+                })}
                 <ThemeToggle />
                 <form action={signOutAction}>
                     <Button type="submit" variant="ghost">

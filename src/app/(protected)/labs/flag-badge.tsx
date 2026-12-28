@@ -1,11 +1,12 @@
 import type { LabResultFlag } from "@prisma/client";
+import { FLAG_LABELS } from "@/lib/lab-flag";
 
 const config: Record<
     LabResultFlag,
     { label: string; bg: string; fg: string; icon: React.ReactNode }
 > = {
     low: {
-        label: "Ниже нормы",
+        label: FLAG_LABELS.low,
         bg: "var(--color-warning-bg)",
         fg: "var(--color-warning-fg)",
         icon: (
@@ -27,7 +28,7 @@ const config: Record<
         ),
     },
     high: {
-        label: "Выше нормы",
+        label: FLAG_LABELS.high,
         bg: "var(--color-danger-bg)",
         fg: "var(--color-danger-fg)",
         icon: (
@@ -49,7 +50,7 @@ const config: Record<
         ),
     },
     normal: {
-        label: "В норме",
+        label: FLAG_LABELS.normal,
         bg: "var(--color-success-bg)",
         fg: "var(--color-success-fg)",
         icon: (
@@ -71,7 +72,7 @@ const config: Record<
         ),
     },
     unknown: {
-        label: "Норма неизвестна",
+        label: FLAG_LABELS.unknown,
         bg: "var(--color-bg)",
         fg: "var(--color-text-secondary)",
         icon: (

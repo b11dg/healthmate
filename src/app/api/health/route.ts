@@ -6,12 +6,9 @@ export async function GET() {
         await prisma.$queryRaw`SELECT 1`;
         return NextResponse.json({ status: "ok", db: "connected" });
     } catch (error) {
+        console.error("GET /api/health failed", error);
         return NextResponse.json(
-            {
-                status: "error",
-                db: "unreachable",
-                message: (error as Error).message,
-            },
+            { status: "error", db: "unreachable" },
             { status: 503 },
         );
     }

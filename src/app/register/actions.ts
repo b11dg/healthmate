@@ -3,6 +3,9 @@
 import { AuthError } from "next-auth";
 import { unstable_rethrow } from "next/navigation";
 import { signIn } from "@/lib/auth";
+import { checkRateLimit } from "@/lib/rate-limit";
+import { normalizeEmail } from "@/lib/email";
+import { firstIssueMessage, registerSchema } from "@/lib/validation";
 import { createUser, UserAlreadyExistsError } from "@/lib/users";
 
 export async function registerAction(
@@ -16,20 +19,34 @@ export async function registerAction(
     if (
         typeof email !== "string" ||
         typeof password !== "string" ||
+        typeof confirmPassword !== "string" ||
         !email ||
         !password
     ) {
         return "Введите email и пароль";
     }
-    if (password.length < 8) {
-        return "Пароль должен быть не короче 8 символов";
+
+    const parsed = registerSchema.safeParse({
+        email,
+        password,
+        confirmPassword,
+    });
+    if (!parsed.success) {
+        return firstIssueMessage(parsed.error);
     }
-    if (password !== confirmPassword) {
-        return "Пароли не совпадают";
+    const normalizedEmail = normalizeEmail(parsed.data.email);
+
+    const rate = checkRateLimit(
+        `register:${normalizedEmail}`,
+        5,
+        15 * 60 * 1000,
+    );
+    if (!rate.allowed) {
+        return "Слишком много попыток регистрации — попробуйте позже.";
     }
 
     try {
-        await createUser(email, password);
+        await createUser(normalizedEmail, parsed.data.password);
     } catch (error) {
         if (error instanceof UserAlreadyExistsError) {
             return "Пользователь с таким email уже существует";
@@ -40,8 +57,8 @@ export async function registerAction(
 
     try {
         await signIn("credentials", {
-            email,
-            password,
+            email: normalizedEmail,
+            password: parsed.data.password,
             redirectTo: "/profile",
         });
     } catch (error) {

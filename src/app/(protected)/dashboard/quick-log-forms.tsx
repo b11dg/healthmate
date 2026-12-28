@@ -38,9 +38,13 @@ export function QuickLogForms() {
                         step="0.1"
                         min={0}
                         required
+                        aria-invalid={Boolean(weightError)}
+                        aria-describedby={
+                            weightError ? "weight-error" : undefined
+                        }
                     />
                 </div>
-                <FormError message={weightError} />
+                <FormError id="weight-error" message={weightError} />
                 <Button
                     type="submit"
                     variant="secondary"
@@ -65,6 +69,10 @@ export function QuickLogForms() {
                         type="number"
                         min={0}
                         step={50}
+                        aria-invalid={Boolean(habitError)}
+                        aria-describedby={
+                            habitError ? "habit-error" : undefined
+                        }
                     />
                 </div>
                 <div className="flex flex-col gap-1.5">
@@ -76,9 +84,13 @@ export function QuickLogForms() {
                         min={0}
                         max={24}
                         step={0.5}
+                        aria-invalid={Boolean(habitError)}
+                        aria-describedby={
+                            habitError ? "habit-error" : undefined
+                        }
                     />
                 </div>
-                <FormError message={habitError} />
+                <FormError id="habit-error" message={habitError} />
                 <Button
                     type="submit"
                     variant="secondary"
@@ -95,7 +107,13 @@ export function QuickLogForms() {
                 <h3 className="font-heading text-sm font-bold">Приём пищи</h3>
                 <div className="flex flex-col gap-1.5">
                     <Label htmlFor="name">Название</Label>
-                    <Input id="name" name="name" required />
+                    <Input
+                        id="name"
+                        name="name"
+                        required
+                        aria-invalid={Boolean(mealError)}
+                        aria-describedby={mealError ? "meal-error" : undefined}
+                    />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                     <div className="flex flex-col gap-1.5">
@@ -139,7 +157,7 @@ export function QuickLogForms() {
                         />
                     </div>
                 </div>
-                <FormError message={mealError} />
+                <FormError id="meal-error" message={mealError} />
                 <Button
                     type="submit"
                     variant="secondary"

@@ -17,14 +17,38 @@ export default async function RecommendationsPage() {
                     Рекомендации по питанию
                 </h1>
                 <p className="text-sm text-[var(--color-text-secondary)]">
-                    Персональные рекомендации на основе профиля и последних анализов.
+                    Персональные рекомендации на основе профиля и последних
+                    анализов.
                 </p>
             </div>
 
             {result.ok ? (
-                <div className={`${cardClassName} whitespace-pre-wrap text-sm leading-relaxed`}>
-                    {result.text}
-                </div>
+                <>
+                    <div
+                        className={`${cardClassName} whitespace-pre-wrap text-sm leading-relaxed`}
+                    >
+                        {result.text}
+                    </div>
+                    {result.sources.length > 0 && (
+                        <details className={cardClassName}>
+                            <summary className="cursor-pointer text-sm font-medium">
+                                На чём основан ответ
+                            </summary>
+                            <p className="mt-2 text-xs text-[var(--color-text-secondary)]">
+                                Учтены профиль и последний анализ; в контекст
+                                переданы справочные карточки:
+                            </p>
+                            <ul className="mt-2 list-disc space-y-1 pl-4 text-xs text-[var(--color-text-secondary)]">
+                                {result.sources.map((source) => (
+                                    <li key={source.id}>
+                                        [{source.index}]{" "}
+                                        {source.label ?? "Справочник"}
+                                    </li>
+                                ))}
+                            </ul>
+                        </details>
+                    )}
+                </>
             ) : (
                 <div className={cardClassName}>
                     <FormError message={result.message} />
